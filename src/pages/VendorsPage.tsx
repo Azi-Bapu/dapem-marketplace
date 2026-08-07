@@ -101,6 +101,21 @@ export const VendorsPage: React.FC = () => {
           )}
         </div>
 
+        {/* Onboarding CTA */}
+        <div className="mt-12 bg-gradient-to-br from-stone-900 via-orange-900 to-orange-600 rounded-3xl p-8 md:p-12 text-white relative overflow-hidden">
+          <div className="absolute -top-10 -right-10 h-40 w-40 rounded-full bg-yellow-400/20 blur-3xl" />
+          <div className="relative grid md:grid-cols-[1fr_auto] gap-6 items-center">
+            <div>
+              <span className="inline-block text-[10px] font-bold uppercase tracking-[0.25em] bg-white/10 ring-1 ring-white/20 px-3 py-1 rounded-full">For Vendors</span>
+              <h3 className="mt-3 text-3xl md:text-4xl font-black" style={{ fontFamily: 'Georgia, serif' }}>
+                Bring your kitchen online — in minutes.
+              </h3>
+              <p className="mt-3 text-orange-100 max-w-xl">
+                Create your DAPEM storefront, upload your menu, and start receiving orders instantly. No setup fees, no technical work.
+              </p>
+            </div>
+          </div>
+        </div>
       </section>
     </>
   );

@@ -128,14 +128,15 @@ export const VendorCard: React.FC<{ vendor: Vendor }> = ({ vendor }) => {
             <div className="text-[10px] font-bold uppercase text-stone-500">active orders</div>
           </div>
         </div>
-        <div className="mt-4 flex items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 rounded-2xl bg-amber-50 px-3 py-2 text-amber-700">
-            <span className="text-lg">⭐</span>
-            <span className="text-xl font-black">{vendor.rating.toFixed(1)}</span>
-          </span>
-        </div>
-        <div className="mt-3 rounded-2xl bg-orange-50 px-3 py-2 text-sm font-bold text-orange-700">
-          Get your order in {averageFulfillment} min
+        <div className="mt-4 grid grid-cols-2 gap-2 text-[11px]">
+          <div className="rounded-2xl bg-amber-50 px-3 py-2">
+            <div className="font-black text-amber-700">⭐ {vendor.rating.toFixed(1)}</div>
+            <div className="text-stone-500">rating</div>
+          </div>
+          <div className="rounded-2xl bg-orange-50 px-3 py-2">
+            <div className="font-black text-orange-700">{averageFulfillment} min</div>
+            <div className="text-stone-500">avg fulfillment</div>
+          </div>
         </div>
       </div>
     </Link>

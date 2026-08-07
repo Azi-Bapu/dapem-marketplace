@@ -123,9 +123,15 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
             return o;
           const now = Date.now();
           const elapsed = now - o.createdAt;
-          const statuses: OrderStatus[] = o.customer.mode === 'Pickup'
-            ? ['Pending', 'Accepted', 'Preparing', 'Ready', 'Completed']
-            : ['Pending', 'Accepted', 'Preparing', 'Ready', 'Out for Delivery', 'Delivered', 'Completed'];
+          const statuses: OrderStatus[] = [
+            'Pending',
+            'Accepted',
+            'Preparing',
+            'Ready',
+            'Out for Delivery',
+            'Delivered',
+            'Completed',
+          ];
           const currentIdx = statuses.indexOf(o.status);
           // advance every ~15 seconds for demo realism
           const targetIdx = Math.min(statuses.length - 1, Math.floor(elapsed / 15000) + 1);

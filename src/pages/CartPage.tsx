@@ -4,7 +4,7 @@ import { useApp, formatNGN } from '../context';
 import { PageHeader } from '../components/Layout';
 import { PageSEO } from '../components/Cards';
 
-type Mode = 'Delivery' | 'Pickup';
+type Mode = 'Delivery' | 'Pickup' | 'Group';
 
 export const CartPage: React.FC = () => {
   const { cart, updateQty, removeFromCart, subtotal, placeOrder, clearCart } = useApp();
@@ -15,6 +15,7 @@ export const CartPage: React.FC = () => {
   const [phone, setPhone] = useState('');
   const [address, setAddress] = useState('');
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [useLocation, setUseLocation] = useState(false);
   const [placing, setPlacing] = useState(false);
 
   const subtotalDel = mode === 'Delivery' ? 500 : 0;
@@ -31,10 +32,10 @@ export const CartPage: React.FC = () => {
 
   const validate = () => {
     const e: Record<string, string> = {};
-    if (!name.trim()) e.name = 'Please enter your Matric ID.';
+    if (!name.trim()) e.name = 'Please tell us your name.';
     if (!phone.trim()) e.phone = 'Phone number required.';
     else if (phone.replace(/\D/g, '').length < 8) e.phone = 'Phone number looks too short.';
-    if (mode === 'Delivery' && !address.trim()) e.address = 'Enter your delivery location.';
+    if (mode === 'Delivery' && !address.trim() && !useLocation) e.address = 'Enter your delivery address.';
     setErrors(e);
     return Object.keys(e).length === 0;
   };
@@ -47,8 +48,8 @@ export const CartPage: React.FC = () => {
     const order = placeOrder({
       name,
       phone,
-      address,
-      mode,
+      address: useLocation ? '📍 Use current location' : address,
+      mode: mode === 'Group' ? 'Delivery' : (mode as 'Delivery' | 'Pickup'),
     });
     setPlacing(false);
     navigate(`/track-order?code=${order.trackingCode}`);
@@ -67,10 +68,11 @@ export const CartPage: React.FC = () => {
         {/* Left — modes + form */}
         <div className="space-y-5">
           {/* Modes */}
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-3 gap-3">
             {([
               { k: 'Delivery', icon: '🚚', label: 'Delivery', sub: 'To your door' },
               { k: 'Pickup', icon: '📦', label: 'Pickup', sub: 'Grab it yourself' },
+              { k: 'Group', icon: '👥', label: 'Group Order', sub: 'Friends chip in' },
             ] as const).map(m => {
               const active = mode === m.k;
               return (
@@ -97,11 +99,11 @@ export const CartPage: React.FC = () => {
             <h3 className="font-black text-lg text-stone-900">{mode === 'Pickup' ? 'Pickup Details' : 'Delivery Details'}</h3>
             <div className="mt-5 space-y-4">
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5">Matric ID</label>
+                <label className="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5">Full Name</label>
                 <input
                   value={name}
                   onChange={e => setName(e.target.value)}
-                  placeholder="e.g. CSC/2021/1234"
+                  placeholder="e.g. Chioma Okafor"
                   className="w-full px-4 py-3 bg-orange-50 focus:bg-white rounded-2xl outline-none ring-2 ring-orange-200 focus:ring-orange-500 text-sm"
                 />
                 {errors.name && <p className="text-xs text-rose-600 mt-1">{errors.name}</p>}
@@ -118,14 +120,39 @@ export const CartPage: React.FC = () => {
               </div>
               {mode !== 'Pickup' && (
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5">Pickup Location</label>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-stone-700 mb-1.5">Delivery Address</label>
                   <input
                     value={address}
                     onChange={e => setAddress(e.target.value)}
-                    placeholder="e.g. Hall C, Room 12 / Faculty of Sciences"
+                    placeholder="Street, area, city"
                     className="w-full px-4 py-3 bg-orange-50 focus:bg-white rounded-2xl outline-none ring-2 ring-orange-200 focus:ring-orange-500 text-sm"
                   />
                   {errors.address && <p className="text-xs text-rose-600 mt-1">{errors.address}</p>}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setUseLocation(true);
+                      setAddress('📍 Using your current location');
+                    }}
+                    className="mt-3 inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1.5 rounded-full"
+                  >
+                    📍 Detect My Location
+                  </button>
+                  <div
+                    className={
+                      'mt-3 rounded-2xl border-2 border-dashed p-6 text-center cursor-pointer transition ' +
+                      (useLocation ? 'border-emerald-500 bg-emerald-50' : 'border-emerald-600/30 bg-emerald-50/60')
+                    }
+                    onClick={() => {
+                      setUseLocation(true);
+                      setAddress('📍 Using your current location');
+                    }}
+                  >
+                    <div className="text-3xl">📍</div>
+                    <div className="mt-2 text-sm font-bold text-emerald-800">
+                      {useLocation ? 'Location detected — delivering here.' : 'Click to use your current location'}
+                    </div>
+                  </div>
                 </div>
               )}
             </div>
@@ -167,8 +194,8 @@ export const CartPage: React.FC = () => {
               <div className="py-10 text-center">
                 <div className="text-5xl mb-2">🍽️</div>
                 <div className="font-bold text-stone-900">Your cart is empty</div>
-                <p className="text-xs text-stone-500 mt-1">Browse vendors to add items.</p>
-                <Link to="/vendors" className="mt-4 inline-flex items-center gap-1 bg-orange-600 text-white font-bold px-5 py-3 rounded-2xl text-sm">Browse Vendors →</Link>
+                <p className="text-xs text-stone-500 mt-1">Browse the menu to add items.</p>
+                <Link to="/menu" className="mt-4 inline-flex items-center gap-1 bg-orange-600 text-white font-bold px-5 py-3 rounded-2xl text-sm">Browse menu →</Link>
               </div>
             ) : (
               <>

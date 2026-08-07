@@ -48,11 +48,9 @@ export const Navbar: React.FC = () => {
   ];
   return (
     <header className="sticky top-0 z-40 bg-white/90 backdrop-blur border-b border-orange-500/20">
-      <div className="max-w-7xl mx-auto px-4 py-3 flex items-center gap-4">
-        <div className="flex-1 flex items-center">
-          <Logo />
-        </div>
-        <nav className="hidden lg:flex items-center justify-center gap-1">
+      <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+        <Logo />
+        <nav className="hidden lg:flex items-center gap-1">
           {navItems.map(item => {
             const active =
               item.to === '/'
@@ -73,7 +71,7 @@ export const Navbar: React.FC = () => {
             );
           })}
         </nav>
-        <div className="flex-1 flex items-center justify-end gap-2">
+        <div className="flex items-center gap-2">
           {!isVendorArea && (
             <>
               <Link
@@ -124,8 +122,8 @@ export const Navbar: React.FC = () => {
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="bg-stone-900 text-stone-300">
-      <div className="max-w-7xl mx-auto px-4 py-7 grid grid-cols-1 md:grid-cols-4 gap-6">
+    <footer className="bg-stone-900 text-stone-300 mt-16">
+      <div className="max-w-7xl mx-auto px-4 py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
         <div>
           <div className="flex items-center gap-2 mb-3">
             <span className="flex h-9 w-9 rounded-2xl bg-orange-500 text-white grid place-items-center font-black">D</span>
@@ -165,7 +163,7 @@ export const Footer: React.FC = () => {
           </div>
         </div>
       </div>
-      <div className="border-t border-stone-800 py-3 text-center text-xs text-stone-500">
+      <div className="border-t border-stone-800 py-4 text-center text-xs text-stone-500">
         © {new Date().getFullYear()} DAPEM. A campus food marketplace. All orders are real-time.
       </div>
     </footer>

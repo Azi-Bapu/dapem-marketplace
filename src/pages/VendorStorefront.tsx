@@ -1,7 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { findVendorById } from '../data';
-import { useApp } from '../context';
 import { ProductCard, PageSEO } from '../components/Cards';
 
 const CATS: Array<'All' | 'Food' | 'Snacks' | 'Drinks'> = ['All', 'Food', 'Snacks', 'Drinks'];
@@ -9,22 +8,8 @@ const CATS: Array<'All' | 'Food' | 'Snacks' | 'Drinks'> = ['All', 'Food', 'Snack
 export const VendorStorefront: React.FC = () => {
   const { id = '' } = useParams();
   const vendor = findVendorById(id);
-  const { orders } = useApp();
   const [cat, setCat] = useState<typeof CATS[number]>('All');
   const [query, setQuery] = useState('');
-
-  const averageFulfillment = useMemo(() => {
-    if (!vendor) return 0;
-    const durations = orders
-      .filter(order => order.items.some(item => item.vendor.id === vendor.id))
-      .map(order => {
-        const completed = order.history.find(history => history.status === 'Completed');
-        return completed ? completed.at - order.createdAt : null;
-      })
-      .filter((duration): duration is number => typeof duration === 'number' && duration > 0);
-    if (durations.length === 0) return Math.round((vendor.deliveryMin + vendor.deliveryMax) / 2);
-    return Math.max(1, Math.round(durations.reduce((sum, d) => sum + d, 0) / durations.length / 60000));
-  }, [vendor, orders]);
 
   const filtered = useMemo(() => {
     if (!vendor) return [];
@@ -78,9 +63,10 @@ export const VendorStorefront: React.FC = () => {
               {vendor.open ? 'Open now' : 'Closed'}
             </span>
             <span className="px-3 py-1.5 rounded-full bg-amber-100 text-amber-800 font-bold text-xs">⭐ {vendor.rating.toFixed(1)}</span>
-            <span className="px-3 py-1.5 rounded-full bg-orange-100 text-orange-700 font-bold text-xs">⏱ Avg. fulfillment {averageFulfillment} min</span>
+            <span className="px-3 py-1.5 rounded-full bg-orange-100 text-orange-700 font-bold text-xs">⏱ {vendor.deliveryMin}–{vendor.deliveryMax} min</span>
+            <span className="px-3 py-1.5 rounded-full bg-stone-100 text-stone-700 font-bold text-xs">{vendor.priceRange}</span>
             <span className="hidden md:inline px-3 py-1.5 rounded-full bg-stone-100 text-stone-700 text-xs">📍 {vendor.location}</span>
-            <span className="px-3 py-1.5 rounded-full bg-stone-100 text-stone-700 font-bold text-xs">🕐 {vendor.hours}</span>
+            <span className="hidden md:inline px-3 py-1.5 rounded-full bg-stone-100 text-stone-700 text-xs">🕐 {vendor.hours}</span>
           </div>
           <Link to="/cart" className="inline-flex items-center gap-2 bg-orange-600 text-white font-bold px-5 py-2.5 rounded-2xl shadow hover:bg-orange-700">
             🛒 View Cart

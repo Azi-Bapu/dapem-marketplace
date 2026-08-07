@@ -5,8 +5,8 @@ import { PageSEO } from '../components/Cards';
 export const About: React.FC = () => (
   <>
     <PageSEO title="About" description="About DAPEM — a multi-vendor campus food marketplace." />
-    <section className="max-w-5xl mx-auto px-4 py-12 flex flex-col items-center text-center">
-      <div className="max-w-2xl">
+    <section className="max-w-5xl mx-auto px-4 py-12 grid md:grid-cols-2 gap-10 items-center">
+      <div>
         <h2 className="text-3xl font-black text-stone-900" style={{ fontFamily: 'Georgia, serif' }}>
           Built for students and vendors.
         </h2>
@@ -16,12 +16,12 @@ export const About: React.FC = () => (
         <p className="mt-4 text-stone-600 leading-relaxed">
           No forced accounts, no long forms — just fast discovery, quick ordering, and real-time tracking.
         </p>
-        <div className="mt-6 flex gap-3 justify-center">
-          <Link to="/vendors" className="bg-orange-600 text-white font-bold px-5 py-3 rounded-2xl shadow">Order Food</Link>
+        <div className="mt-6 flex gap-3">
+          <Link to="/vendors" className="bg-orange-600 text-white font-bold px-5 py-3 rounded-2xl shadow">Browse Vendors</Link>
           <Link to="/onboarding" className="ring-2 ring-orange-500 text-orange-600 font-bold px-5 py-3 rounded-2xl hover:bg-orange-500 hover:text-white">Become a vendor</Link>
         </div>
       </div>
-      <div className="mt-10 grid grid-cols-2 md:grid-cols-4 gap-4 w-full">
+      <div className="grid grid-cols-2 gap-4">
         {[
           { icon: '⚡', title: 'Fast ordering', text: 'Pick, add, checkout — all in under 60 seconds.' },
           { icon: '🛰️', title: 'Live tracking', text: 'Real-time progress updates. No refresh needed.' },

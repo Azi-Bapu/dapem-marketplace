@@ -5,21 +5,13 @@ import { PageHeader } from '../components/Layout';
 import { PageSEO } from '../components/Cards';
 import type { Order, OrderStatus } from '../context';
 
-const DELIVERY_STATUS_ORDER: OrderStatus[] = [
+const STATUS_ORDER: OrderStatus[] = [
   'Pending',
   'Accepted',
   'Preparing',
   'Ready',
   'Out for Delivery',
   'Delivered',
-  'Completed',
-];
-
-const PICKUP_STATUS_ORDER: OrderStatus[] = [
-  'Pending',
-  'Accepted',
-  'Preparing',
-  'Ready',
   'Completed',
 ];
 
@@ -79,8 +71,7 @@ export const TrackOrderPage: React.FC = () => {
     setParams(code ? { code: code.trim().toUpperCase() } : {});
   };
 
-  const statusOrder = order && order.customer.mode === 'Pickup' ? PICKUP_STATUS_ORDER : DELIVERY_STATUS_ORDER;
-  const activeIdx = order ? statusOrder.indexOf(order.status) : -1;
+  const activeIdx = order ? STATUS_ORDER.indexOf(order.status) : -1;
 
   return (
     <>
@@ -166,10 +157,10 @@ export const TrackOrderPage: React.FC = () => {
                     <div className="absolute left-0 right-0 top-6 h-1 bg-stone-200 rounded-full" />
                     <div
                       className="absolute left-0 top-6 h-1 bg-gradient-to-r from-orange-500 to-emerald-500 rounded-full transition-all duration-700"
-                      style={{ width: `${Math.max(4, (activeIdx / (statusOrder.length - 1)) * 100)}%` }}
+                      style={{ width: `${Math.max(4, (activeIdx / (STATUS_ORDER.length - 1)) * 100)}%` }}
                     />
-                    <div className="relative grid gap-1" style={{ gridTemplateColumns: `repeat(${statusOrder.length}, minmax(0, 1fr))` }}>
-                      {statusOrder.map((s, idx) => {
+                    <div className="relative grid grid-cols-7 gap-1">
+                      {STATUS_ORDER.map((s, idx) => {
                         const reached = idx <= activeIdx;
                         return (
                           <div key={s} className="text-center">
@@ -244,7 +235,7 @@ export const TrackOrderPage: React.FC = () => {
                   {order.customer.mode === 'Delivery' && (<div><span className="font-bold text-stone-900">Address:</span> {order.customer.address}</div>)}
                   <div className="text-xs text-stone-500 pt-1">Placed {formatDate(order.createdAt)} at {formatTime(order.createdAt)}</div>
                 </div>
-                <Link to="/vendors" className="mt-4 block text-center bg-orange-600 hover:bg-orange-700 text-white font-bold py-3 rounded-2xl transition">Order something else →</Link>
+                <Link to="/menu" className="mt-4 block text-center bg-orange-600 hover:bg-orange-700 text-white font-bold py-3 rounded-2xl transition">Order something else →</Link>
               </aside>
             </div>
           ) : (

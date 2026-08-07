@@ -61,25 +61,6 @@
   animation: traffic-focus 3.4s ease-in-out infinite;
 }
 
-@keyframes traffic-grand {
-  0% {
-    opacity: 0;
-    transform: translateY(40px) scale(0.85);
-  }
-  60% {
-    opacity: 1;
-    transform: translateY(-6px) scale(1.04);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-.animate-traffic-grand {
-  animation: traffic-grand 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
 /* Accent color override for range inputs in WebKit */
 input[type="range"].accent-orange-600::-webkit-slider-thumb {
   background: #ea580c;
