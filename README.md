@@ -1,6 +1,6 @@
 # DAPEM
 
-DAPEM is a React + Vite + Tailwind CSS demo app built as a campus food marketplace. It offers a multi-vendor storefront experience with customer ordering, cart checkout, live order tracking, and a vendor dashboard for inventory and order management.
+DAPEM is a React + Vite + Tailwind CSS demo app built as a campus food marketplace which is now live at https://dapem-marketplace.netlify.app/. It offers a multi-vendor storefront experience with customer ordering, cart checkout, live order tracking, and a vendor dashboard for inventory and order management.
 
 ## Key Features
 
